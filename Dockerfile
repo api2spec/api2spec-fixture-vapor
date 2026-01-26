@@ -9,7 +9,7 @@ RUN swift build -c release
 
 FROM swift:5.9-jammy-slim
 WORKDIR /app
-COPY --from=build /app/.build/release/App ./
+COPY --from=build /app/.build/release/Run ./
 
 EXPOSE 8080
-ENTRYPOINT ["./App", "serve", "--hostname", "0.0.0.0", "--port", "8080"]
+ENTRYPOINT ["./Run", "serve", "--hostname", "0.0.0.0", "--port", "8080"]

@@ -14,3 +14,10 @@ services:
     command: bash
     stdin_open: true
     tty: true
+
+  test:
+    image: swift:5.9-jammy
+    volumes:
+      - .:/app
+    working_dir: /app
+    command: swift test

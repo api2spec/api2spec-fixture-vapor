@@ -8,10 +8,23 @@ let package = Package(
         .package(url: "https://github.com/vapor/vapor.git", from: "4.89.0"),
     ],
     targets: [
-        .executableTarget(
+        .target(
             name: "App",
             dependencies: [.product(name: "Vapor", package: "vapor")],
-            path: "Sources"
+            path: "Sources/App"
+        ),
+        .executableTarget(
+            name: "Run",
+            dependencies: [.target(name: "App")],
+            path: "Sources/Run"
+        ),
+        .testTarget(
+            name: "AppTests",
+            dependencies: [
+                .target(name: "App"),
+                .product(name: "XCTVapor", package: "vapor"),
+            ],
+            path: "Tests/AppTests"
         ),
     ]
 )
