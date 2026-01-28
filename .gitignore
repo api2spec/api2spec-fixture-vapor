@@ -1,3 +1,28 @@
+# Swift Build
 .build/
 .swiftpm/
 Package.resolved
+Packages/
+DerivedData/
+
+# Xcode
+xcuserdata/
+*.xcodeproj
+*.xcworkspace
+
+# IDE
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Environment
+.env
+.env.*
+
+# Logs
+*.log
+
+# Claude Code
+.claude/
